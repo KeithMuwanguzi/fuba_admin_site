@@ -6,12 +6,27 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "setup-admin": "node scripts/setup-super-admin.js",
+    "setup-admin-ts": "npx ts-node scripts/setup-super-admin.ts",
+    "test-permissions": "npx ts-node test-permissions.js"
   },
   "dependencies": {
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "next": "15.4.5"
+    "next": "15.4.5",
+    "@tanstack/react-query": "^5.62.7",
+    "lucide-react": "^0.468.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.5",
+    "date-fns": "^4.1.0",
+    "xlsx": "^0.18.5",
+    "react-hook-form": "^7.54.0",
+    "@hookform/resolvers": "^3.10.0",
+    "zod": "^3.24.1",
+    "sonner": "^1.7.1",
+    "dotenv": "^16.4.5"
   },
   "devDependencies": {
     "typescript": "^5",
@@ -22,6 +37,7 @@
     "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.4.5",
-    "@eslint/eslintrc": "^3"
+    "@eslint/eslintrc": "^3",
+    "ts-node": "^10.9.2"
   }
 }
