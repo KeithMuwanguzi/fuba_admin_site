@@ -65,3 +65,41 @@ export interface AuthUser {
   lastLogin?: string // Alias for lastLoginDate
   teamId?: string // For team-specific access (if needed later)
 }
+
+// League Types
+export interface League {
+  LeagueID: number
+  LeagueName: string
+  Gender: 'Men' | 'Women'
+  NickName: string
+  NumberOfTeams: number
+}
+
+export interface LeagueStats {
+  totalLeagues: number
+  menLeagues: number
+  womenLeagues: number
+  totalTeams: number
+  averageTeamsPerLeague: number
+}
+
+// Team Types
+export interface Team {
+  TeamID: number
+  LeagueID: number
+  TeamName: string
+  LeagueName: string
+  HomeVenue: string
+  CreatedAt: string
+  IsActive: boolean
+  TeamLogoUrl?: string | null
+}
+
+export interface TeamStats {
+  totalTeams: number
+  activeTeams: number
+  inactiveTeams: number
+  totalLeagues: number
+  averageTeamsPerLeague: number
+  teamsWithLogos: number
+}

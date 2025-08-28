@@ -100,16 +100,6 @@ export default function DashboardPage() {
       })
     }
 
-    // Add total users card for super admin
-    if (admin.role === 'SuperAdmin') {
-      baseCards.push({
-        title: 'Total Users',
-        value: stats?.totalUsers || 0,
-        icon: Users,
-        description: 'System users'
-      })
-    }
-
     if (permissions.hasPermission(PERMISSIONS.GAMES_VIEW)) {
       baseCards.push({
         title: 'Upcoming Games',
@@ -127,15 +117,6 @@ export default function DashboardPage() {
         description: 'Currently playing'
       })
     }
-
-    // if (permissions.hasPermission(PERMISSIONS.CONTRACTS_VIEW)) {
-    //   baseCards.push({
-    //     title: admin.role === 'TeamAdmin' ? 'Team Contracts' : 'Active Contracts',
-    //     value: stats?.activeContracts || 0,
-    //     icon: FileText,
-    //     description: 'Player agreements'
-    //   })
-    // }
 
     return baseCards
   }

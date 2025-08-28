@@ -8,6 +8,7 @@
 import { authApi } from './auth'
 import { dashboardApi } from './dashboard'
 import { gamesApi } from './games'
+import { leaguesApi } from './leagues'
 import { playersApi } from './players'
 import { teamsApi } from './teams'
 
@@ -28,11 +29,15 @@ export type { Player, PlayerFilters } from './players'
 
 // Teams API
 export { teamsApi, TeamsApi } from './teams'
-export type { Team, TeamFilters } from './teams'
+export type { TeamFilters } from './teams'
 
 // Games API
 export { gamesApi, GamesApi } from './games'
 export type { Game, GameFilters } from './games'
+
+// Leagues API
+export { leaguesApi, LeaguesApi } from './leagues'
+export type { LeagueFilters } from './leagues'
 
 // Legacy compatibility - for existing code that might reference these
 export const playerService = playersApi
@@ -47,6 +52,7 @@ export const api = {
   players: playersApi,
   teams: teamsApi,
   games: gamesApi,
+  leagues: leaguesApi,
 }
 
 // Utility functions for common API patterns

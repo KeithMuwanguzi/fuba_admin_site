@@ -12,8 +12,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/webp', 'image/avif'],
   },
-  // Enable SWC minification for better performance
-  swcMinify: true,
   // Enable React strict mode for better development experience
   reactStrictMode: true,
 };
