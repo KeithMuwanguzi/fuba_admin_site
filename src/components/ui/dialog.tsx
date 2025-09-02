@@ -12,9 +12,9 @@ const Dialog = ({ open, onOpenChange, children }: DialogProps) => {
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div 
-        className="fixed inset-0 bg-black/50" 
+        className="fixed inset-0 backdrop-blur-md bg-black/30" 
         onClick={() => onOpenChange(false)}
       />
       <div className="relative z-50 max-h-[90vh] w-full max-w-lg overflow-auto">
@@ -31,7 +31,7 @@ const DialogContent = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "relative bg-white rounded-lg shadow-lg p-6 mx-4",
+      "relative bg-white rounded-xl shadow-2xl p-6 mx-4 border border-slate-200/50 backdrop-blur-sm",
       className
     )}
     {...props}

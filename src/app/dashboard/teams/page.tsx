@@ -46,17 +46,18 @@ const TeamsPage = () => {
     fetchData()
   }, [leagueFilter])
 
-  const handleTeamCreated = (newTeam: Team) => {
-    // Add the new team to the list
-    setTeams(prev => [newTeam, ...prev])
-    // Update stats if needed
-    if (stats) {
-      setStats(prev => prev ? {
-        ...prev,
-        totalTeams: prev.totalTeams + 1,
-        activeTeams: newTeam.IsActive ? prev.activeTeams + 1 : prev.activeTeams,
-        inactiveTeams: !newTeam.IsActive ? prev.inactiveTeams + 1 : prev.inactiveTeams
-      } : null)
+  const handleTeamCreated = async () => {
+    // Refetch teams and stats from the API to get the most up-to-date data
+    try {
+      const filters = leagueFilter !== 'All' ? { leagueId: leagueFilter as number } : undefined
+      const [teamsData, statsData] = await Promise.all([
+        teamsApi.getTeams(filters),
+        teamsApi.getTeamStats()
+      ])
+      setTeams(teamsData)
+      setStats(statsData)
+    } catch (error) {
+      console.error('Error refetching teams data:', error)
     }
   }
 

@@ -34,15 +34,22 @@ interface NavigationItem {
 }
 
 const getNavigationItems = (permissions: any): NavigationItem[] => {
+  console.log('getNavigationItems - permissions check:', {
+    role: permissions.getNormalizedRole(),
+    hasPlayersView: permissions.hasPermission('players:view'),
+    allPermissions: permissions.getPermissions()
+  })
+
   const items: NavigationItem[] = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, permission: null },
   ]
 
-  if (permissions.hasPermission('players:view')) {
+  if (permissions.hasPermission('players:view') || permissions.getNormalizedRole() === 'player') {
     items.push({ name: 'Players', href: '/dashboard/players', icon: Users, permission: 'players:view' })
   }
 
-  if (permissions.hasPermission('teams:view')) {
+  // Hide teams and leagues from Player role
+  if (permissions.hasPermission('teams:view') && permissions.getNormalizedRole() !== 'player') {
     items.push({ name: 'Leagues', href: '/dashboard/leagues', icon: Trophy, permission: 'teams:view' })
     items.push({ name: 'Teams', href: '/dashboard/teams', icon: Shield, permission: 'teams:view' })
   }

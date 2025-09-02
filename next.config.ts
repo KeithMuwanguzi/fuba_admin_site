@@ -5,6 +5,16 @@ const nextConfig: NextConfig = {
   experimental: {
     // Enable optimized loading
     optimizePackageImports: ['lucide-react', '@tanstack/react-query'],
+    // Turbopack configuration for better stability
+    turbo: {
+      memoryLimit: 512,
+      rules: {
+        '*.svg': {
+          loaders: ['@svgr/webpack'],
+          as: '*.js',
+        },
+      },
+    },
   },
   // Enable compression for faster loading
   compress: true,

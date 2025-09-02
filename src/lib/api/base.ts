@@ -84,8 +84,9 @@ class ApiClient {
     }
 
     if (!response.ok) {
-      const errorMessage = typeof data === 'object' && data && 'message' in data 
-        ? (data as any).message 
+      // Handle both lowercase 'message' and uppercase 'Message' from API
+      const errorMessage = typeof data === 'object' && data 
+        ? (data as any).Message || (data as any).message || `Request failed with status ${response.status}`
         : `Request failed with status ${response.status}`
       
       throw new ApiError({

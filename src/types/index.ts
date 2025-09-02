@@ -63,7 +63,7 @@ export interface AuthUser {
   lastLoginDate: string
   name?: string // Display name (derived from username)
   lastLogin?: string // Alias for lastLoginDate
-  teamId?: string // For team-specific access (if needed later)
+  teamId?: number // For team-specific access (Player role team assignment)
 }
 
 // League Types
@@ -102,4 +102,53 @@ export interface TeamStats {
   totalLeagues: number
   averageTeamsPerLeague: number
   teamsWithLogos: number
+}
+
+// Player Types
+export interface Player {
+  PlayerID: number
+  UserID?: number // Link to the User/Employee record
+  Username: string
+  Email: string
+  DisplayName?: string | null
+  TeamID: number
+  TeamName?: string
+  FirstName: string
+  LastName: string
+  DOB?: string | null
+  Position?: string | null
+  JerseyNumber?: number | null
+  HeightCM?: number | null
+  WeightKG?: number | null
+  IsActive: boolean
+  CreatedAt: string
+}
+
+export interface AddPlayerDto {
+  Username: string
+  Email: string
+  TeamID: number
+  FirstName: string
+  LastName: string
+  DOB: string
+  Position: string
+  JerseyNumber: number
+  HeightCM: number
+  WeightKG: number
+}
+
+export interface PlayerFilters {
+  teamId?: number
+  position?: string
+  isActive?: boolean
+  search?: string
+  teamName?: string
+}
+
+export interface PlayerStats {
+  totalPlayers: number
+  activePlayers: number
+  inactivePlayers: number
+  playersWithPositions: number
+  averagePlayersPerTeam: number
 }

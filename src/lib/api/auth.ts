@@ -14,6 +14,16 @@ export class AuthApi {
   async login(credentials: LoginRequest): Promise<LoginResponse> {
     try {
       const response = await apiClient.post<LoginResponse>(`${this.basePath}/login`, credentials)
+
+      // Check if login was successful (Token should not be null)
+      if (response.Token === null) {
+        // Create a proper error with the API's message
+        const error = new Error(response.Message || 'Login failed')
+        error.name = 'AuthenticationError'
+        throw error
+      }
+      
+      console.log(response)
       return response
     } catch (error) {
       console.error('Login error:', error)

@@ -11,7 +11,7 @@ interface NewTeamDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   leagues: League[]
-  onTeamCreated: (team: Team) => void
+  onTeamCreated: () => void
 }
 
 interface TeamFormData {
@@ -20,6 +20,13 @@ interface TeamFormData {
   HomeVenue: string
   IsActive: boolean
   TeamLogoUrl: string
+}
+
+interface TeamFormErrors {
+  TeamName?: string
+  LeagueID?: string
+  HomeVenue?: string
+  TeamLogoUrl?: string
 }
 
 export const NewTeamDialog = ({ open, onOpenChange, leagues, onTeamCreated }: NewTeamDialogProps) => {
@@ -31,24 +38,24 @@ export const NewTeamDialog = ({ open, onOpenChange, leagues, onTeamCreated }: Ne
     TeamLogoUrl: ''
   })
   const [loading, setLoading] = useState(false)
-  const [errors, setErrors] = useState<Partial<TeamFormData>>({})
+  const [errors, setErrors] = useState<TeamFormErrors>({})
 
   const handleInputChange = (field: keyof TeamFormData, value: string | number | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }))
     // Clear error when user starts typing
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: undefined }))
-    }
+    // if (errors[field]) {
+    //   setErrors(prev => ({ ...prev, [field]: undefined }))
+    // }
   }
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<TeamFormData> = {}
+    const newErrors: TeamFormErrors = {}
 
     if (!formData.TeamName.trim()) {
       newErrors.TeamName = 'Team name is required'
     }
     if (!formData.LeagueID) {
-      newErrors.LeagueID = undefined
+      newErrors.LeagueID = 'League selection is required'
     }
 
     if (!formData.HomeVenue.trim()) {
@@ -56,7 +63,7 @@ export const NewTeamDialog = ({ open, onOpenChange, leagues, onTeamCreated }: Ne
     }
 
     setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
+    return Object.keys(newErrors).filter(key => newErrors[key as keyof TeamFormErrors]).length === 0
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -66,23 +73,44 @@ export const NewTeamDialog = ({ open, onOpenChange, leagues, onTeamCreated }: Ne
       return
     }
 
+    // Additional validation to prevent crashes
+    if (!formData.LeagueID || isNaN(Number(formData.LeagueID))) {
+      setErrors({ LeagueID: 'Please select a valid league' })
+      return
+    }
+
     try {
       setLoading(true)
       
+      // Ensure we have all required fields for team creation
       const teamData = {
         TeamName: formData.TeamName.trim(),
-        LeagueID: formData.LeagueID as number,
+        LeagueID: Number(formData.LeagueID),
         HomeVenue: formData.HomeVenue.trim(),
         IsActive: formData.IsActive,
-        TeamLogoUrl: formData.TeamLogoUrl.trim() || undefined
+        TeamLogoUrl: formData.TeamLogoUrl.trim() || null
       }
 
-      const newTeam = await teamsApi.createTeam(teamData)
-      onTeamCreated(newTeam)
+      await teamsApi.createTeam(teamData)
+      onTeamCreated()
       handleClose()
     } catch (error) {
       console.error('Error creating team:', error)
-      // You might want to show a toast notification here
+      
+      // Handle different types of errors
+      let errorMessage = 'Failed to create team. Please try again.'
+      
+      if (error instanceof Error) {
+        // Check if it's an API error with a message
+        if ((error as any).status) {
+          errorMessage = `Error ${(error as any).status}: ${error.message}`
+        } else {
+          errorMessage = error.message
+        }
+      }
+      
+      // Set a user-friendly error message
+      setErrors({ TeamName: errorMessage })
     } finally {
       setLoading(false)
     }

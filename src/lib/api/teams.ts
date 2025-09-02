@@ -87,7 +87,7 @@ export class TeamsApi {
     TeamLogoUrl?: string | null
   }): Promise<Team> {
     try {
-      const response = await apiClient.post<Team>(`${this.basePath}/newTeam`, team)
+      const response = await apiClient.post<Team>(`${this.basePath}/teams`, team)
       return response
     } catch (error) {
       console.error('Create team error:', error)

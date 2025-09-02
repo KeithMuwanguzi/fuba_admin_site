@@ -6,9 +6,7 @@ import { useAuth } from '@/providers/auth-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-// import { Badge } from '@/components/ui/badge';
 import { Eye, EyeOff, Shield, Users, BarChart3, AlertCircle } from 'lucide-react'
-// import { toast } from 'sonner';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -33,7 +31,6 @@ export default function LoginPage() {
 
     try {
       await signIn(email, password)
-      // toast.success('Successfully logged in!')
       // Navigation will happen automatically via useEffect
     } catch (error: any) {
       console.error('Login error:', error.message)

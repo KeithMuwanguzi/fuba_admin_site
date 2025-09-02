@@ -25,7 +25,6 @@ export type { DashboardStats, ActivityItem, SystemHealth } from './dashboard'
 
 // Players API
 export { playersApi, PlayersApi } from './players'
-export type { Player, PlayerFilters } from './players'
 
 // Teams API
 export { teamsApi, TeamsApi } from './teams'

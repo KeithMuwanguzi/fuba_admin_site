@@ -55,7 +55,11 @@ export const DB_ROLE_MAPPING = {
     'SuperAdmin': 'super_admin',
     'TeamAdmin': 'team_admin', 
     'Statistician': 'statistician',
-    'Player': 'player'
+    'Player': 'player',
+    // Add common variations
+    'player': 'player',
+    'PLAYER': 'player',
+    'Players': 'player'
 } as const
 
 // Role definitions with their permissions based on database roles
@@ -120,6 +124,7 @@ export const ROLE_PERMISSIONS = {
 // Helper function to normalize database role names
 export function normalizeRole(dbRoleName: string): keyof typeof ROLE_PERMISSIONS {
     console.log('normalizeRole called with:', dbRoleName)
+    console.log('Available DB_ROLE_MAPPING keys:', Object.keys(DB_ROLE_MAPPING))
     const normalized = DB_ROLE_MAPPING[dbRoleName as keyof typeof DB_ROLE_MAPPING]
     console.log('normalized to:', normalized)
     return normalized || 'player' // Default to player if role not found
@@ -141,6 +146,13 @@ export class PermissionChecker {
         this.user = user
         this.normalizedRole = user ? normalizeRole(user.role) : 'player'
         this.permissions = user ? getPermissionsForRole(user.role) : []
+        
+        console.log('PermissionChecker constructor:', {
+            user: user?.username,
+            originalRole: user?.role,
+            normalizedRole: this.normalizedRole,
+            permissions: this.permissions
+        })
     }
 
     hasPermission(permission: string): boolean {
