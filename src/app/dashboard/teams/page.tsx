@@ -1,19 +1,24 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { PageWrapper } from '@/components/ui/page-wrapper'
 import { StatsCard } from '@/components/ui/stats-card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { LoadingOverlay } from '@/components/ui/loading-overlay'
+import { TeamLogo } from '@/components/ui/team-logo'
 import { teamsApi } from '@/lib/api/teams'
 import { leaguesApi } from '@/lib/api/leagues'
+
 import type { Team, TeamStats, League } from '@/types'
 import { Search, Filter, Users, Shield, MapPin, Calendar, Image, Building, Plus } from 'lucide-react'
 import { NewTeamDialog } from '@/components/teams/NewTeamDialog'
 
 const TeamsPage = () => {
+  const router = useRouter()
+
   const [teams, setTeams] = useState<Team[]>([])
   const [leagues, setLeagues] = useState<League[]>([])
   const [stats, setStats] = useState<TeamStats | null>(null)
@@ -213,13 +218,11 @@ const TeamsPage = () => {
                     <tr key={team.TeamID} className="hover:bg-slate-50 transition-colors duration-150">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-slate-100 rounded-lg flex items-center justify-center">
-                            {team.TeamLogoUrl ? (
-                              <Image className="w-4 h-4 text-slate-400" />
-                            ) : (
-                              <Shield className="w-4 h-4 text-slate-400" />
-                            )}
-                          </div>
+                          <TeamLogo 
+                            logoUrl={team.TeamLogoUrl} 
+                            teamName={team.TeamName} 
+                            size="sm" 
+                          />
                           <div className="flex flex-col">
                             <span className="text-sm font-medium text-slate-900">
                               {team.TeamName}
@@ -266,6 +269,11 @@ const TeamsPage = () => {
                             variant="outline"
                             size="sm"
                             className="text-xs px-2 py-1 h-7 text-slate-600 border-slate-200 hover:bg-slate-50"
+                            onClick={() => {
+                              // Store the current team in sessionStorage before navigating
+                              sessionStorage.setItem('currentTeam', JSON.stringify(team));
+                              router.push(`/dashboard/teams/${team.TeamID}`);
+                            }}
                           >
                             View
                           </Button>
@@ -273,6 +281,11 @@ const TeamsPage = () => {
                             variant="outline"
                             size="sm"
                             className="text-xs px-2 py-1 h-7 text-blue-600 border-blue-200 hover:bg-blue-50"
+                            onClick={() => {
+                              // Store the current team in sessionStorage before navigating
+                              sessionStorage.setItem('currentTeam', JSON.stringify(team));
+                              router.push(`/dashboard/teams/${team.TeamID}`);
+                            }}
                           >
                             Edit
                           </Button>

@@ -125,6 +125,7 @@ export class TeamsApi {
    */
   async getTeamPlayers(teamId: number): Promise<any[]> {
     try {
+      // Use the correct endpoint structure: /Dashboard/teams/[id]/players (plural teams)
       const response = await apiClient.get<any[]>(`${this.basePath}/teams/${teamId}/players`)
       return response
     } catch (error) {

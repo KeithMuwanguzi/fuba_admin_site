@@ -220,7 +220,7 @@ class ApiClient {
 
 // Create the main API client instance
 const apiClient = new ApiClient({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001/api',
+  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5058',
   timeout: 30000, // 30 seconds
 })
 
